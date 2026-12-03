@@ -1,120 +1,97 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
+      <header className="site-header">
+        <a className="brand" href="#banner">
+          Paso Urbano
+        </a>
+        <nav aria-label="Navegación principal">
+          <ul className="site-nav">
             <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
+              <a href="#banner">Inicio</a>
             </li>
             <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
+              <span>Catálogo</span>
+            </li>
+            <li>
+              <span>Tecnologías y estudios</span>
+            </li>
+            <li>
+              <span>Chat y contacto</span>
+            </li>
+            <li>
+              <span>Propuesta de valor</span>
             </li>
           </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        </nav>
+      </header>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <main>
+        <section className="banner" id="banner" aria-labelledby="banner-title">
+          <div className="banner-content">
+            <h1 id="banner-title">Paso Urbano</h1>
+            <p>Explora nuestro calzado casual y deportivo.</p>
+            <div className="banner-actions">
+              <button type="button" disabled>
+                Ver catálogo
+              </button>
+              <button type="button" disabled>
+                Contactar
+              </button>
+            </div>
+          </div>
+          <div
+            className="banner-image-placeholder"
+            role="img"
+            aria-label="Espacio reservado para la imagen del banner"
+          >
+            <span>Imagen del banner</span>
+          </div>
+        </section>
+
+        <section className="about" aria-labelledby="about-title">
+          <h2 id="about-title">Sobre Paso Urbano</h2>
+          <div className="biography-grid">
+            <article>
+              <h3>Origen de la marca</h3>
+              <p>
+                En esta historia ficticia, Paso Urbano comienza como una idea
+                para reunir calzado casual y deportivo en un solo lugar.
+              </p>
+            </article>
+            <article>
+              <h3>Motivación de la fundadora</h3>
+              <p>
+                En este ejemplo ficticio, la fundadora imaginó una guía
+                sencilla para descubrir opciones cómodas para cada día.
+              </p>
+            </article>
+            <article>
+              <h3>Propósito del catálogo</h3>
+              <p>
+                El catálogo busca presentar estilos variados y facilitar la
+                exploración de calzado que acompañe cada paso.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section className="social" aria-labelledby="social-title">
+          <h2 id="social-title">Encuéntranos en redes</h2>
+          {/* Agregar aquí los enlaces confirmados de Instagram y Facebook. */}
+          <ul className="social-list">
+            <li>Instagram</li>
+            <li>Facebook</li>
+          </ul>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <strong>Paso Urbano</strong>
+        <p>Calzado casual y deportivo para acompañar tu día.</p>
+      </footer>
     </>
   )
 }
