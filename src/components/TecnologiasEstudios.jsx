@@ -10,7 +10,9 @@ function TecnologiasEstudios() {
     >
       <h2 id="technology-studies-title">Tecnologías y estudios</h2>
       <p className="section-intro">
-        Herramientas utilizadas para crear y orientar el proyecto Paso Urbano.
+        Perfil de Valeria Ríos, fundadora de Paso Urbano. Personaje ficticio
+        creado para este proyecto académico. Herramientas utilizadas para crear
+        y orientar el proyecto Paso Urbano.
       </p>
 
       <div className="technology-grid">
@@ -72,19 +74,37 @@ function TecnologiasEstudios() {
 
       <div className="resume-grid">
         <section className="resume-block" aria-labelledby="studies-title">
-          <h3 id="studies-title">Estudios y certificaciones</h3>
-          <p className="pending-label">Información pendiente de confirmar.</p>
+          <h3 id="studies-title">Formación</h3>
+          <ul>
+            <li>Tecnología en Gestión Comercial (2019–2021).</li>
+            <li>Curso de Comercio Electrónico y Marketing Digital (2022).</li>
+          </ul>
         </section>
 
         <section className="resume-block" aria-labelledby="experience-title">
-          <h3 id="experience-title">Experiencias laborales</h3>
+          <h3 id="experience-title">Experiencia laboral</h3>
           <ol className="experience-timeline">
-            {[1, 2, 3].map((experience) => (
-              <li key={experience}>
-                <h4>Experiencia {experience}</h4>
-                <p className="pending-label">Lugar y detalles pendientes.</p>
-              </li>
-            ))}
+            <li>
+              <h4>2021–2022 | Asesora de ventas en una tienda de calzado</h4>
+              <p>
+                Orientaba a clientes sobre tallas, materiales y tipos de
+                calzado.
+              </p>
+            </li>
+            <li>
+              <h4>
+                2023–2024 | Coordinadora de catálogos digitales en una tienda de
+                moda
+              </h4>
+              <p>Organizaba fichas de productos, fotografías y categorías.</p>
+            </li>
+            <li>
+              <h4>2025–actualidad | Fundadora de Paso Urbano</h4>
+              <p>
+                Define las colecciones y la información que ayuda a los clientes
+                a comparar el calzado.
+              </p>
+            </li>
           </ol>
         </section>
       </div>

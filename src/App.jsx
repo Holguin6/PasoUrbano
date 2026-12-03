@@ -64,8 +64,9 @@ function App() {
             <article>
               <h3>Motivación de la fundadora</h3>
               <p>
-                En este ejemplo ficticio, la fundadora imaginó una guía
-                sencilla para descubrir opciones cómodas para cada día.
+                Valeria Ríos, tras trabajar en ventas y catálogos digitales,
+                decidió crear una marca que ayudara a elegir calzado según su
+                uso diario.
               </p>
             </article>
             <article>
