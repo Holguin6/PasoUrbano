@@ -1,4 +1,5 @@
 import './App.css'
+import TecnologiasEstudios from './components/TecnologiasEstudios'
 
 function App() {
   return (
@@ -16,7 +17,7 @@ function App() {
               <span>Catálogo</span>
             </li>
             <li>
-              <span>Tecnologías y estudios</span>
+              <a href="#tecnologias-estudios">Tecnologías y estudios</a>
             </li>
             <li>
               <span>Chat y contacto</span>
@@ -86,6 +87,8 @@ function App() {
             <li>Facebook</li>
           </ul>
         </section>
+
+        <TecnologiasEstudios />
       </main>
 
       <footer className="site-footer">

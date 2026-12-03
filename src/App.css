@@ -172,6 +172,98 @@ main {
   color: var(--text-h);
 }
 
+.technology-studies {
+  padding: 40px clamp(20px, 8vw, 96px) 64px;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  scroll-margin-top: 16px;
+}
+
+.section-intro {
+  max-width: 680px;
+}
+
+.technology-grid,
+.ai-tools-grid,
+.resume-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.technology-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 24px;
+}
+
+.technology-card,
+.ai-tools-grid article,
+.resume-block {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--social-bg);
+}
+
+.technology-icon {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 16px;
+  object-fit: contain;
+}
+
+.technology-card h3,
+.ai-tools h3,
+.resume-block h3 {
+  margin: 0 0 10px;
+  color: var(--text-h);
+  font-size: 18px;
+}
+
+.ai-tools,
+.resume-grid {
+  margin-top: 40px;
+}
+
+.ai-tools-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 16px;
+}
+
+.ai-tools-grid h4,
+.experience-timeline h4 {
+  margin: 0 0 8px;
+  color: var(--text-h);
+  font-size: 16px;
+}
+
+.resume-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pending-label {
+  color: var(--text);
+  font-style: italic;
+}
+
+.experience-timeline {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.experience-timeline li {
+  padding: 0 0 16px 4px;
+}
+
+.experience-timeline li:last-child {
+  padding-bottom: 0;
+}
+
+.experience-timeline li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
 @media (max-width: 760px) {
   .site-header {
     align-items: flex-start;
@@ -217,5 +309,21 @@ main {
     flex-direction: column;
     gap: 6px;
     padding: 20px 24px;
+  }
+
+  .technology-studies {
+    padding: 32px 24px 48px;
+  }
+
+  .technology-grid,
+  .ai-tools-grid,
+  .resume-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .ai-tools,
+  .resume-grid {
+    margin-top: 32px;
   }
 }
