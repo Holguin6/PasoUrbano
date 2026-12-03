@@ -58,8 +58,9 @@ function readChatHistory() {
     (entry) =>
       entry &&
       typeof entry.id === 'string' &&
-      entry.sender === 'user' &&
-      typeof entry.text === 'string',
+      (entry.sender === 'user' || entry.sender === 'assistant') &&
+      typeof entry.text === 'string' &&
+      entry.text.trim(),
   )
 
   return {
@@ -71,17 +72,28 @@ function readChatHistory() {
   }
 }
 
+function saveChatHistory(messages) {
+  try {
+    window.localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(messages))
+    return ''
+  } catch (error) {
+    return getStorageError(error, 'guardar')
+  }
+}
+
 function ChatIA() {
   const [storedHistory] = useState(readChatHistory)
   const [message, setMessage] = useState('')
   const [history, setHistory] = useState(storedHistory.messages)
   const [storageError, setStorageError] = useState(storedHistory.error)
+  const [requestError, setRequestError] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
     const text = message.trim()
 
-    if (!text) {
+    if (!text || isLoading) {
       return
     }
 
@@ -95,23 +107,80 @@ function ChatIA() {
     ]
     setHistory(updatedHistory)
     setMessage('')
+    setRequestError('')
+    setStorageError(saveChatHistory(updatedHistory))
 
+    setIsLoading(true)
     try {
-      window.localStorage.setItem(
-        CHAT_HISTORY_KEY,
-        JSON.stringify(updatedHistory),
-      )
-      setStorageError('')
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          messages: updatedHistory.slice(-6).map(({ sender, text }) => ({
+            sender,
+            text,
+          })),
+        }),
+      })
+
+      let responseData
+      try {
+        responseData = await response.json()
+      } catch (error) {
+        if (error instanceof SyntaxError) {
+          throw new Error('El servidor devolvió una respuesta no válida.')
+        }
+        throw error
+      }
+
+      if (!responseData || typeof responseData !== 'object') {
+        throw new Error('El servidor devolvió una respuesta no válida.')
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          typeof responseData.error === 'string'
+            ? responseData.error
+            : 'No se pudo obtener una respuesta de Gemini.',
+        )
+      }
+
+      if (typeof responseData.reply !== 'string' || !responseData.reply.trim()) {
+        throw new Error('Gemini devolvió una respuesta vacía.')
+      }
+
+      const completedHistory = [
+        ...updatedHistory,
+        {
+          id: `${Date.now()}-${updatedHistory.length}`,
+          sender: 'assistant',
+          text: responseData.reply.trim(),
+        },
+      ]
+      setHistory(completedHistory)
+      setStorageError(saveChatHistory(completedHistory))
     } catch (error) {
-      setStorageError(getStorageError(error, 'guardar'))
+      setRequestError(
+        error instanceof Error
+          ? error.message
+          : 'No se pudo conectar con el asistente de Paso Urbano.',
+      )
+    } finally {
+      setIsLoading(false)
     }
   }
 
   return (
-    <aside className="chat-panel" aria-labelledby="chat-panel-title">
+    <aside
+      className="chat-panel"
+      aria-labelledby="chat-panel-title"
+      aria-busy={isLoading}
+    >
       <h3 id="chat-panel-title">Chat con IA</h3>
       <p className="chat-connection-status" role="status">
-        Conexión con IA pendiente
+        {isLoading
+          ? 'Gemini está respondiendo…'
+          : 'Asistente de calzado con Gemini'}
       </p>
 
       <div
@@ -126,7 +195,9 @@ function ChatIA() {
           <ol className="chat-messages">
             {history.map((entry) => (
               <li className="chat-message" key={entry.id}>
-                <strong>Tú</strong>
+                <strong>
+                  {entry.sender === 'assistant' ? 'Paso Urbano' : 'Tú'}
+                </strong>
                 <p>{entry.text}</p>
               </li>
             ))}
@@ -134,6 +205,11 @@ function ChatIA() {
         )}
       </div>
 
+      {requestError && (
+        <p className="chat-request-error" role="alert">
+          {requestError}
+        </p>
+      )}
       {storageError && (
         <p className="chat-storage-error" role="alert">
           {storageError}
@@ -147,13 +223,14 @@ function ChatIA() {
           onChange={(event) => setMessage(event.currentTarget.value)}
           rows={3}
           value={message}
+          disabled={isLoading}
         />
         <button
           className="contact-submit"
           type="submit"
-          disabled={!message.trim()}
+          disabled={!message.trim() || isLoading}
         >
-          Enviar
+          {isLoading ? 'Enviando…' : 'Enviar'}
         </button>
       </form>
     </aside>

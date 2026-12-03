@@ -462,6 +462,7 @@ main {
   opacity: 0.55;
 }
 
+.chat-request-error,
 .chat-storage-error {
   margin: 0 0 12px;
   color: #b42318;
