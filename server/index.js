@@ -1,9 +1,19 @@
+import { randomUUID } from 'node:crypto'
+import { appendFile, mkdir } from 'node:fs/promises'
 import { createServer } from 'node:http'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { GoogleGenAI } from '@google/genai'
+import { validateContact } from '../shared/contactValidation.js'
 
 const HOST = '127.0.0.1'
 const PORT = 3001
 const MAX_BODY_BYTES = 32 * 1024
+const CONTACT_REQUESTS_FILE = join(
+  dirname(fileURLToPath(import.meta.url)),
+  'data',
+  'solicitudes.jsonl',
+)
 const SYSTEM_INSTRUCTION = [
   'Eres el asistente de calzado de Paso Urbano.',
   'Responde siempre en español, de forma breve y útil, y mantente en temas de calzado.',
@@ -101,6 +111,64 @@ function toInteractionInput(messages) {
 
 const server = createServer(async (request, response) => {
   const pathname = request.url?.split('?')[0]
+
+  if (pathname === '/api/contacto') {
+    if (request.method !== 'POST') {
+      response.setHeader('Allow', 'POST')
+      sendJson(response, 405, { error: 'Este endpoint solo acepta POST.' })
+      return
+    }
+
+    try {
+      const body = await readJsonBody(request)
+      const fieldErrors = validateContact(body)
+      if (Object.keys(fieldErrors).length > 0) {
+        sendJson(response, 400, {
+          error: 'Revisa los campos del formulario.',
+          fieldErrors,
+        })
+        return
+      }
+
+      const contact = {
+        firstName: body.firstName.trim(),
+        lastName: body.lastName.trim(),
+        email: body.email.trim(),
+        phone: body.phone,
+        description: body.description.trim(),
+      }
+      const record = {
+        id: randomUUID(),
+        fecha: new Date().toISOString(),
+        ...contact,
+      }
+
+      await mkdir(dirname(CONTACT_REQUESTS_FILE), { recursive: true })
+      await appendFile(
+        CONTACT_REQUESTS_FILE,
+        `${JSON.stringify(record)}\n`,
+        'utf8',
+      )
+
+      sendJson(response, 201, {
+        saved: true,
+        message: 'Tu solicitud se guardó correctamente',
+      })
+    } catch (error) {
+      if (error instanceof RequestError) {
+        sendJson(response, error.status, { error: error.message })
+        return
+      }
+
+      console.error('Contact request could not be saved:', {
+        name: error instanceof Error ? error.name : 'UnknownError',
+      })
+      sendJson(response, 500, {
+        error: 'No se pudo guardar la solicitud. Intenta de nuevo.',
+      })
+    }
+    return
+  }
 
   if (pathname !== '/api/chat') {
     sendJson(response, 404, { error: 'Ruta no encontrada.' })

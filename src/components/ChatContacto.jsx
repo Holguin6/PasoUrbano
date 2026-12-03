@@ -1,10 +1,6 @@
 import { useState } from 'react'
+import { validateContact } from '../../shared/contactValidation.js'
 import ChatIA from './ChatIA'
-
-const namePattern =
-  /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:[ '-][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*$/
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const phonePattern = /^[0-9]+$/
 
 const initialFormValues = {
   firstName: '',
@@ -14,51 +10,13 @@ const initialFormValues = {
   description: '',
 }
 
-function validateForm(values) {
-  const errors = {}
-  const firstName = values.firstName.trim()
-  const lastName = values.lastName.trim()
-
-  if (!firstName) {
-    errors.firstName = 'Ingresa tu nombre.'
-  } else if (firstName.length > 20) {
-    errors.firstName = 'El nombre admite un máximo de 20 caracteres.'
-  } else if (!namePattern.test(firstName)) {
-    errors.firstName = 'Usa solo letras, espacios, guiones o apóstrofos.'
-  }
-
-  if (!lastName) {
-    errors.lastName = 'Ingresa tus apellidos.'
-  } else if (lastName.length > 20) {
-    errors.lastName = 'Los apellidos admiten un máximo de 20 caracteres.'
-  } else if (!namePattern.test(lastName)) {
-    errors.lastName = 'Usa solo letras, espacios, guiones o apóstrofos.'
-  }
-
-  if (!values.email.trim()) {
-    errors.email = 'Ingresa tu correo electrónico.'
-  } else if (!emailPattern.test(values.email.trim())) {
-    errors.email = 'Ingresa un correo electrónico válido.'
-  }
-
-  if (!values.phone.trim()) {
-    errors.phone = 'Ingresa tu teléfono.'
-  } else if (!phonePattern.test(values.phone)) {
-    errors.phone = 'El teléfono debe contener solo dígitos.'
-  }
-
-  if (!values.description.trim()) {
-    errors.description = 'Describe tu consulta o proyecto.'
-  }
-
-  return errors
-}
-
 function ChatContacto() {
   const [formValues, setFormValues] = useState(initialFormValues)
   const [validationAttempted, setValidationAttempted] = useState(false)
-  const [isValidated, setIsValidated] = useState(false)
-  const errors = validationAttempted ? validateForm(formValues) : {}
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isSaved, setIsSaved] = useState(false)
+  const [requestError, setRequestError] = useState('')
+  const errors = validationAttempted ? validateContact(formValues) : {}
 
   function handleChange(event) {
     const { name, value } = event.currentTarget
@@ -66,13 +24,65 @@ function ChatContacto() {
       ...currentValues,
       [name]: value,
     }))
-    setIsValidated(false)
+    setIsSaved(false)
+    setRequestError('')
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
     setValidationAttempted(true)
-    setIsValidated(Object.keys(validateForm(formValues)).length === 0)
+    if (Object.keys(validateContact(formValues)).length > 0) {
+      return
+    }
+
+    setIsSubmitting(true)
+    setIsSaved(false)
+    setRequestError('')
+
+    try {
+      let response
+      try {
+        response = await fetch('/api/contacto', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formValues),
+        })
+      } catch {
+        throw new Error(
+          'No fue posible conectar con el servidor. Intenta de nuevo.',
+        )
+      }
+
+      let result
+      try {
+        result = await response.json()
+      } catch {
+        throw new Error('El servidor devolvió una respuesta no válida.')
+      }
+
+      if (
+        !result ||
+        typeof result !== 'object' ||
+        response.status !== 201 ||
+        result.saved !== true
+      ) {
+        throw new Error(
+          result && typeof result.error === 'string'
+            ? result.error
+            : 'No se pudo guardar la solicitud. Intenta de nuevo.',
+        )
+      }
+
+      setIsSaved(true)
+    } catch (error) {
+      setRequestError(
+        error instanceof Error
+          ? error.message
+          : 'No se pudo guardar la solicitud. Intenta de nuevo.',
+      )
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -83,7 +93,12 @@ function ChatContacto() {
     >
       <h2 id="chat-contact-title">Chat y contacto</h2>
       <div className="contact-layout">
-        <form className="contact-form" noValidate onSubmit={handleSubmit}>
+        <form
+          aria-busy={isSubmitting}
+          className="contact-form"
+          noValidate
+          onSubmit={handleSubmit}
+        >
           <div className="contact-name-row">
             <div className="form-field">
               <label htmlFor="contact-first-name">Nombre</label>
@@ -218,15 +233,24 @@ function ChatContacto() {
           </div>
 
           <p className="form-note">
-            La validación es local; por ahora, el formulario no envía datos a
-            un servidor.
+            Las solicitudes se guardan localmente para esta demostración. El
+            formulario no envía correos.
           </p>
-          <button className="contact-submit" type="submit">
-            Validar formulario
+          <button
+            className="contact-submit"
+            disabled={isSubmitting}
+            type="submit"
+          >
+            {isSubmitting ? 'Guardando…' : 'Enviar solicitud'}
           </button>
-          {isValidated && (
+          {requestError && (
+            <p className="chat-request-error" role="alert">
+              {requestError}
+            </p>
+          )}
+          {isSaved && (
             <p className="form-success" role="status">
-              Formulario validado correctamente
+              Tu solicitud se guardó correctamente
             </p>
           )}
         </form>
