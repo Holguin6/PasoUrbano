@@ -1,4 +1,3 @@
-# PasoUrbano
 # Paso Urbano
 
 Paso Urbano es un catálogo web de calzado casual y deportivo desarrollado
@@ -35,3 +34,20 @@ y la formación y experiencia laboral del perfil presentado.
 - Describir al menos dos herramientas de IA utilizadas.
 - Incluir los estudios y certificaciones del perfil presentado.
 - Mostrar una línea de tiempo con al menos tres experiencias laborales.
+
+## Vista de Chat y contacto
+
+Esta vista permitirá consultar al asistente de IA sobre el calzado de Paso
+Urbano y enviar solicitudes de información o pedidos especiales.
+
+### Requisitos de la vista
+
+- Mostrar el título de la vista.
+- Permitir enviar mensajes y recibir respuestas mediante la API de un modelo de IA.
+- Guardar el historial de la conversación.
+- Incluir un formulario con nombre, apellidos, correo electrónico, teléfono y
+  descripción de la solicitud. Todos los campos son obligatorios.
+- Validar que el nombre y los apellidos solo admitan letras y tengan un máximo
+  de 20 caracteres por campo.
+- Validar que el correo tenga un formato válido y que el teléfono solo admita números.
+- Incluir un botón de envío y mostrar un mensaje de confirmación después de un envío correcto.
