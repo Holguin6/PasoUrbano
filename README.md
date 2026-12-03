@@ -52,6 +52,9 @@ Urbano y enviar solicitudes de información o pedidos especiales.
 - Validar que el correo tenga un formato válido y que el teléfono solo admita números.
 - Incluir un botón de envío y mostrar un mensaje de confirmación después de un envío correcto.
 
+Las solicitudes se guardan localmente para la demostración en
+`server/data/solicitudes.jsonl`. El formulario no envía correos.
+
 ## Cómo ejecutar el proyecto
 
 1. Comprueba que tienes Node.js y npm instalados. El proyecto se probó con
