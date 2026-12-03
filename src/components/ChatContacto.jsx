@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import ChatIA from './ChatIA'
 
 const namePattern =
   /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:[ '-][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*$/
@@ -230,12 +231,7 @@ function ChatContacto() {
           )}
         </form>
 
-        <aside className="chat-panel" aria-labelledby="chat-panel-title">
-          <h3 id="chat-panel-title">Chat con IA</h3>
-          <div className="chat-placeholder" role="status">
-            Espacio preparado para conectar el chat con IA.
-          </div>
-        </aside>
+        <ChatIA />
       </div>
     </section>
   )
