@@ -51,3 +51,17 @@ Urbano y enviar solicitudes de información o pedidos especiales.
   de 20 caracteres por campo.
 - Validar que el correo tenga un formato válido y que el teléfono solo admita números.
 - Incluir un botón de envío y mostrar un mensaje de confirmación después de un envío correcto.
+
+## Cómo ejecutar el proyecto
+
+1. Clona el repositorio y abre la carpeta `PasoUrbano` en Visual Studio Code.
+2. Comprueba que tienes Node.js y npm instalados. El proyecto se probó con
+   Node.js 24.16.0 y npm 11.13.0.
+3. Instala las dependencias e inicia el servidor local:
+
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+4. Abre en el navegador la dirección que Vite muestra junto a `Local`.
