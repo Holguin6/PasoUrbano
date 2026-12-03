@@ -1,5 +1,4 @@
-const namePattern =
-  /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:[ '-][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*$/
+const namePattern = /^\p{L}+$/u
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const phonePattern = /^[0-9]+$/
 
@@ -10,9 +9,9 @@ export function validateContact(values) {
       : {}
   const errors = {}
   const firstName =
-    typeof formValues.firstName === 'string' ? formValues.firstName.trim() : ''
+    typeof formValues.firstName === 'string' ? formValues.firstName : ''
   const lastName =
-    typeof formValues.lastName === 'string' ? formValues.lastName.trim() : ''
+    typeof formValues.lastName === 'string' ? formValues.lastName : ''
   const email =
     typeof formValues.email === 'string' ? formValues.email.trim() : ''
   const phone = typeof formValues.phone === 'string' ? formValues.phone : ''
@@ -21,20 +20,20 @@ export function validateContact(values) {
       ? formValues.description.trim()
       : ''
 
-  if (!firstName) {
+  if (!firstName.trim()) {
     errors.firstName = 'Ingresa tu nombre.'
   } else if (firstName.length > 20) {
     errors.firstName = 'El nombre admite un máximo de 20 caracteres.'
   } else if (!namePattern.test(firstName)) {
-    errors.firstName = 'Usa solo letras, espacios, guiones o apóstrofos.'
+    errors.firstName = 'Usa solo letras, incluidas las tildes y la ñ.'
   }
 
-  if (!lastName) {
+  if (!lastName.trim()) {
     errors.lastName = 'Ingresa tus apellidos.'
   } else if (lastName.length > 20) {
     errors.lastName = 'Los apellidos admiten un máximo de 20 caracteres.'
   } else if (!namePattern.test(lastName)) {
-    errors.lastName = 'Usa solo letras, espacios, guiones o apóstrofos.'
+    errors.lastName = 'Usa solo letras, incluidas las tildes y la ñ.'
   }
 
   if (!email) {
