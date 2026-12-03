@@ -1,6 +1,7 @@
 import './App.css'
 import TecnologiasEstudios from './components/TecnologiasEstudios'
 import ChatContacto from './components/ChatContacto'
+import Catalogo from './components/Catalogo'
 
 function App() {
   return (
@@ -15,7 +16,7 @@ function App() {
               <a href="#banner">Inicio</a>
             </li>
             <li>
-              <span>Catálogo</span>
+              <a href="#catalogo">Catálogo</a>
             </li>
             <li>
               <a href="#tecnologias-estudios">Tecnologías y estudios</a>
@@ -36,9 +37,9 @@ function App() {
             <h1 id="banner-title">Paso Urbano</h1>
             <p>Explora nuestro calzado casual y deportivo.</p>
             <div className="banner-actions">
-              <button type="button" disabled>
+              <a className="catalog-link" href="#catalogo">
                 Ver catálogo
-              </button>
+              </a>
               <a className="contact-link" href="#chat-contacto">
                 Contactar
               </a>
@@ -50,6 +51,8 @@ function App() {
             alt="Calzado casual y deportivo en tonos crema y morado"
           />
         </section>
+
+        <Catalogo />
 
         <section className="about" aria-labelledby="about-title">
           <h2 id="about-title">Sobre Paso Urbano</h2>

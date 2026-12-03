@@ -26,6 +26,25 @@ Esta vista presentará las tecnologías utilizadas en Paso Urbano, las
 herramientas de inteligencia artificial empleadas durante el desarrollo
 y la formación y experiencia laboral del perfil presentado.
 
+## Vista de Catálogo y detalle
+
+Permite explorar el calzado casual y deportivo de Paso Urbano, filtrar
+los productos y consultar sus detalles en un panel lateral. Se puede
+acceder desde el menú o desde el botón **Ver catálogo** del Inicio.
+
+### Requisitos y funcionamiento
+
+- Las tarjetas muestran cinco datos: imagen, nombre, categoría, precio
+  en pesos colombianos y disponibilidad.
+- El listado muestra hasta 10 productos por página. Con los 12 productos
+  de ejemplo, se ven 10 en la primera página y 2 en la segunda.
+- El selector de categoría y la búsqueda por nombre se aplican con
+  **Filtrar**. **Limpiar filtros** restaura el listado completo. Ambas
+  acciones vuelven a la primera página.
+- **Ver detalle** abre un panel lateral con los cinco datos de la
+  tarjeta, más tallas, color y material. Al cerrarlo se conserva la
+  página y los filtros aplicados.
+
 ### Requisitos de la vista
 
 - Mostrar el título de la vista.
