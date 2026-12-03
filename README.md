@@ -41,6 +41,9 @@ acceder desde el menú o desde el botón **Ver catálogo** del Inicio.
 - El selector de categoría y la búsqueda por nombre se aplican con
   **Filtrar**. **Limpiar filtros** restaura el listado completo. Ambas
   acciones vuelven a la primera página.
+- La categoría aplicada se comparte entre el Catálogo y Propuesta de valor.
+- **Ver esta colección** desde el carrusel aplica su categoría, limpia la
+  búsqueda y abre el Catálogo desde la primera página.
 - **Ver detalle** abre un panel lateral con los cinco datos de la
   tarjeta, más tallas, color y material. Al cerrarlo se conserva la
   página y los filtros aplicados.

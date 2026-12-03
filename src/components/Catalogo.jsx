@@ -1,28 +1,33 @@
 import { useEffect, useRef, useState } from 'react'
 import productos from '../data/productos'
+import { useCatalogo } from '../context/CatalogoContext'
 import TarjetaProducto from './TarjetaProducto'
 
 const productosPorPagina = 10
 
 function Catalogo() {
-  const [pagina, setPagina] = useState(0)
-  const [categoriaSeleccionada, setCategoriaSeleccionada] = useState('Todas')
-  const [busqueda, setBusqueda] = useState('')
-  const [filtrosAplicados, setFiltrosAplicados] = useState({
-    categoria: 'Todas',
-    busqueda: '',
-  })
   const [productoSeleccionado, setProductoSeleccionado] = useState(null)
   const botonDetalleRef = useRef(null)
   const botonCerrarRef = useRef(null)
+  const {
+    categoriaAplicada,
+    setCategoriaAplicada,
+    categoriaSeleccionada,
+    setCategoriaSeleccionada,
+    busqueda,
+    setBusqueda,
+    busquedaAplicada,
+    setBusquedaAplicada,
+    pagina,
+    setPagina,
+  } = useCatalogo()
 
   const productosFiltrados = productos.filter((producto) => {
     const coincideCategoria =
-      filtrosAplicados.categoria === 'Todas' ||
-      producto.categoria === filtrosAplicados.categoria
+      categoriaAplicada === 'Todas' || producto.categoria === categoriaAplicada
     const coincideBusqueda = producto.nombre
       .toLocaleLowerCase('es')
-      .includes(filtrosAplicados.busqueda.trim().toLocaleLowerCase('es'))
+      .includes(busquedaAplicada.trim().toLocaleLowerCase('es'))
 
     return coincideCategoria && coincideBusqueda
   })
@@ -57,17 +62,16 @@ function Catalogo() {
 
   function aplicarFiltros(event) {
     event.preventDefault()
-    setFiltrosAplicados({
-      categoria: categoriaSeleccionada,
-      busqueda,
-    })
+    setCategoriaAplicada(categoriaSeleccionada)
+    setBusquedaAplicada(busqueda)
     setPagina(0)
   }
 
   function limpiarFiltros() {
     setCategoriaSeleccionada('Todas')
     setBusqueda('')
-    setFiltrosAplicados({ categoria: 'Todas', busqueda: '' })
+    setCategoriaAplicada('Todas')
+    setBusquedaAplicada('')
     setPagina(0)
   }
 
