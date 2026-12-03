@@ -20,3 +20,18 @@ su fundadora, y permitirá acceder al catálogo y al formulario de contacto.
 - Incluir un botón **Ver catálogo** que lleve al listado de productos.
 - Incluir un botón **Contactar** que lleve al formulario de contacto.
 - Incluir un pie de página con información de resumen.
+
+## Vista de Tecnologías y estudios
+
+Esta vista presentará las tecnologías utilizadas en Paso Urbano, las
+herramientas de inteligencia artificial empleadas durante el desarrollo
+y la formación y experiencia laboral del perfil presentado.
+
+### Requisitos de la vista
+
+- Mostrar el título de la vista.
+- Presentar al menos tres tarjetas de tecnologías, cada una con una
+  imagen y una descripción de su uso en el proyecto.
+- Describir al menos dos herramientas de IA utilizadas.
+- Incluir los estudios y certificaciones del perfil presentado.
+- Mostrar una línea de tiempo con al menos tres experiencias laborales.
