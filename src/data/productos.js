@@ -1,9 +1,7 @@
-import imagenProvisional from '../assets/hero.png'
-
 const productos = [
   {
     id: 'cas-001',
-    imagen: imagenProvisional,
+    imagen: '/productos/cas-001.png',
     nombre: 'Mocasín Alameda',
     categoria: 'Casual',
     precio: 189900,
@@ -14,7 +12,7 @@ const productos = [
   },
   {
     id: 'cas-002',
-    imagen: imagenProvisional,
+    imagen: '/productos/cas-002.png',
     nombre: 'Tenis Brisa Urbana',
     categoria: 'Casual',
     precio: 159900,
@@ -25,7 +23,7 @@ const productos = [
   },
   {
     id: 'dep-001',
-    imagen: imagenProvisional,
+    imagen: '/productos/dep-001.png',
     nombre: 'Runner Vértice',
     categoria: 'Deportivo',
     precio: 239900,
@@ -36,7 +34,7 @@ const productos = [
   },
   {
     id: 'cas-003',
-    imagen: imagenProvisional,
+    imagen: '/productos/cas-003.png',
     nombre: 'Bota Calle 12',
     categoria: 'Casual',
     precio: 279900,
@@ -47,7 +45,7 @@ const productos = [
   },
   {
     id: 'dep-002',
-    imagen: imagenProvisional,
+    imagen: '/productos/dep-002.png',
     nombre: 'Training Pulso',
     categoria: 'Deportivo',
     precio: 219900,
@@ -58,7 +56,7 @@ const productos = [
   },
   {
     id: 'cas-004',
-    imagen: imagenProvisional,
+    imagen: '/productos/cas-004.png',
     nombre: 'Balerina Magnolia',
     categoria: 'Casual',
     precio: 129900,
@@ -69,7 +67,7 @@ const productos = [
   },
   {
     id: 'dep-003',
-    imagen: imagenProvisional,
+    imagen: '/productos/dep-003.png',
     nombre: 'Caminata Sendero',
     categoria: 'Deportivo',
     precio: 259900,
@@ -80,7 +78,7 @@ const productos = [
   },
   {
     id: 'cas-005',
-    imagen: imagenProvisional,
+    imagen: '/productos/cas-005.png',
     nombre: 'Oxford San Felipe',
     categoria: 'Casual',
     precio: 249900,
@@ -91,7 +89,7 @@ const productos = [
   },
   {
     id: 'dep-004',
-    imagen: imagenProvisional,
+    imagen: '/productos/dep-004.png',
     nombre: 'Sprint Horizonte',
     categoria: 'Deportivo',
     precio: 199900,
@@ -102,7 +100,7 @@ const productos = [
   },
   {
     id: 'cas-006',
-    imagen: imagenProvisional,
+    imagen: '/productos/cas-006.png',
     nombre: 'Sandalia Patio',
     categoria: 'Casual',
     precio: 99900,
@@ -113,7 +111,7 @@ const productos = [
   },
   {
     id: 'dep-005',
-    imagen: imagenProvisional,
+    imagen: '/productos/dep-005.png',
     nombre: 'Training Cadencia',
     categoria: 'Deportivo',
     precio: 229900,
@@ -124,7 +122,7 @@ const productos = [
   },
   {
     id: 'dep-006',
-    imagen: imagenProvisional,
+    imagen: '/productos/dep-006.png',
     nombre: 'Runner Amanecer',
     categoria: 'Deportivo',
     precio: 269900,

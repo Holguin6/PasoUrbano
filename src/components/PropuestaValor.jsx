@@ -1,24 +1,28 @@
 import { useState } from 'react'
+import { useCatalogo } from '../context/CatalogoContext'
 
 const colecciones = [
   {
     nombre: 'Casual',
     descripcion:
       'Estilos versátiles para acompañarte en tus recorridos y planes de cada día.',
-    imagen: '/banner-paso-urbano.png',
-    textoAlternativo: 'Calzado casual en tonos crema y morado',
+    imagen: '/coleccion-casual.png',
+    textoAlternativo:
+      'Tenis crema, zapatos casuales morados y mocasines café sobre una plataforma',
   },
   {
     nombre: 'Deportivo',
     descripcion:
       'Calzado pensado para moverte con soporte y comodidad durante tu actividad.',
-    imagen: '/Zapatillas%20urbanas%20bajo%20luz%20violeta.png',
-    textoAlternativo: 'Zapatillas deportivas bajo luz violeta',
+    imagen: '/coleccion-deportivo.png',
+    textoAlternativo:
+      'Zapatillas deportivas violeta y negras sobre plataformas iluminadas',
   },
 ]
 
 function PropuestaValor() {
   const [indiceColeccion, setIndiceColeccion] = useState(0)
+  const { aplicarColeccion } = useCatalogo()
   const coleccionActual = colecciones[indiceColeccion]
 
   function mostrarAnterior() {
@@ -32,6 +36,19 @@ function PropuestaValor() {
     setIndiceColeccion(
       (indiceActual) => (indiceActual + 1) % colecciones.length,
     )
+  }
+
+  function verColeccion() {
+    aplicarColeccion(coleccionActual.nombre)
+
+    if (window.location.hash === '#catalogo') {
+      document
+        .getElementById('catalogo')
+        ?.scrollIntoView({ behavior: 'smooth' })
+      return
+    }
+
+    window.location.hash = '#catalogo'
   }
 
   return (
@@ -70,6 +87,13 @@ function PropuestaValor() {
           </span>
           <button type="button" onClick={mostrarSiguiente}>
             Siguiente
+          </button>
+          <button
+            className="value-show-collection"
+            type="button"
+            onClick={verColeccion}
+          >
+            Ver esta colección
           </button>
         </div>
       </section>

@@ -773,6 +773,7 @@ main {
 
 .value-collection-controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 16px;
@@ -793,6 +794,12 @@ main {
 .value-collection-controls button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+.value-collection-controls .value-show-collection {
+  border-color: var(--accent);
+  color: var(--bg);
+  background: var(--accent);
 }
 
 .value-collection-controls span {
