@@ -44,7 +44,8 @@
 
 .site-nav a:focus-visible,
 .brand:focus-visible,
-.banner-actions button:focus-visible {
+.banner-actions button:focus-visible,
+.banner-actions .contact-link:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -78,7 +79,10 @@ main {
   margin-top: 28px;
 }
 
-.banner-actions button {
+.banner-actions button,
+.banner-actions .contact-link {
+  display: inline-flex;
+  align-items: center;
   min-height: 44px;
   padding: 10px 18px;
   border: 1px solid var(--border);
@@ -86,6 +90,7 @@ main {
   color: var(--text-h);
   background: var(--bg);
   font: inherit;
+  text-decoration: none;
 }
 
 .banner-actions button:disabled {
@@ -264,6 +269,206 @@ main {
   font-weight: 700;
 }
 
+.chat-contact-section {
+  padding: 40px clamp(20px, 8vw, 96px) 64px;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  scroll-margin-top: 16px;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+  align-items: start;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.contact-form,
+.chat-panel {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--social-bg);
+}
+
+.contact-form {
+  display: grid;
+  gap: 16px;
+}
+
+.contact-name-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-h);
+  background: var(--bg);
+  font: inherit;
+}
+
+.form-field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-field input:focus-visible,
+.form-field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.form-field [aria-invalid='true'] {
+  border-color: #b42318;
+}
+
+.field-error {
+  color: #b42318;
+  font-size: 14px;
+}
+
+.form-note {
+  font-size: 14px;
+}
+
+.contact-submit {
+  justify-self: start;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--bg);
+  background: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.contact-submit:focus-visible {
+  outline: 2px solid var(--text-h);
+  outline-offset: 3px;
+}
+
+.form-success {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.chat-panel h3 {
+  margin: 0 0 16px;
+  color: var(--text-h);
+  font-size: 18px;
+}
+
+.chat-connection-status {
+  margin-bottom: 16px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: var(--text-h);
+  background: var(--accent-bg);
+  font-size: 14px;
+}
+
+.chat-conversation {
+  box-sizing: border-box;
+  min-height: 180px;
+  max-height: 320px;
+  margin-bottom: 16px;
+  padding: 12px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.chat-empty-state {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.chat-messages {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chat-message {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--accent-bg);
+}
+
+.chat-message strong {
+  color: var(--text-h);
+}
+
+.chat-message p {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.chat-compose {
+  display: grid;
+  gap: 8px;
+}
+
+.chat-compose label {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.chat-compose textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 88px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-h);
+  background: var(--bg);
+  font: inherit;
+  resize: vertical;
+}
+
+.chat-compose textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chat-compose .contact-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.chat-request-error,
+.chat-storage-error {
+  margin: 0 0 12px;
+  color: #b42318;
+  font-size: 14px;
+}
+
 @media (max-width: 760px) {
   .site-header {
     align-items: flex-start;
@@ -313,6 +518,20 @@ main {
 
   .technology-studies {
     padding: 32px 24px 48px;
+  }
+
+  .chat-contact-section {
+    padding: 32px 24px 48px;
+  }
+
+  .contact-layout,
+  .contact-name-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form,
+  .chat-panel {
+    padding: 18px;
   }
 
   .technology-grid,

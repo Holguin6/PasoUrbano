@@ -54,14 +54,36 @@ Urbano y enviar solicitudes de información o pedidos especiales.
 
 ## Cómo ejecutar el proyecto
 
-1. Clona el repositorio y abre la carpeta `PasoUrbano` en Visual Studio Code.
-2. Comprueba que tienes Node.js y npm instalados. El proyecto se probó con
+1. Comprueba que tienes Node.js y npm instalados. El proyecto se probó con
    Node.js 24.16.0 y npm 11.13.0.
-3. Instala las dependencias e inicia el servidor local:
+2. Instala las dependencias:
 
    ```bash
    npm install
+   ```
+
+3. Crea el archivo local `.env` a partir de `.env.example` y agrega tu clave
+   de Gemini en `GEMINI_API_KEY`. Puedes dejar `GEMINI_MODEL` como
+   `gemini-3.8-flash`. No compartas ni subas `.env`; la clave solo se usa en
+   el servidor y no debe llevar el prefijo `VITE_`.
+
+   ```bash
+   cp .env.example .env
+   ```
+
+4. Abre dos terminales en la carpeta del proyecto. En la primera, inicia
+   la API local:
+
+   ```bash
+   npm run dev:server
+   ```
+
+5. En la segunda, inicia Vite:
+
+   ```bash
    npm run dev
    ```
 
-4. Abre en el navegador la dirección que Vite muestra junto a `Local`.
+6. Abre en el navegador la dirección que Vite muestra junto a `Local`.
+   Vite reenvía las solicitudes `/api` al servidor local en
+   `127.0.0.1:3001`.
