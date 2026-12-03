@@ -44,13 +44,11 @@ function App() {
               </a>
             </div>
           </div>
-          <div
-            className="banner-image-placeholder"
-            role="img"
-            aria-label="Espacio reservado para la imagen del banner"
-          >
-            <span>Imagen del banner</span>
-          </div>
+          <img
+            className="banner-image"
+            src="/banner-paso-urbano.png"
+            alt="Calzado casual y deportivo en tonos crema y morado"
+          />
         </section>
 
         <section className="about" aria-labelledby="about-title">
