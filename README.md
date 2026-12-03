@@ -59,6 +59,21 @@ acceder desde el menú o desde el botón **Ver catálogo** del Inicio.
 Esta vista permitirá consultar al asistente de IA sobre el calzado de Paso
 Urbano y enviar solicitudes de información o pedidos especiales.
 
+## Vista de Propuesta de valor
+
+Presenta las colecciones de Paso Urbano y orienta al visitante para
+elegir calzado según el uso que le dará.
+
+### Requisitos y funcionamiento
+
+- Se accede desde la opción **Propuesta de valor** del menú.
+- La primera sección muestra un carrusel de las colecciones Casual y
+  Deportivo, con botones **Anterior** y **Siguiente** y un indicador
+  de la diapositiva actual.
+- La segunda sección ofrece una guía para elegir calzado de uso diario
+  o deportivo según el ajuste, la comodidad y el material.
+- La vista incluye un pie de página.
+
 ### Requisitos de la vista
 
 - Mostrar el título de la vista.

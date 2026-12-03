@@ -721,6 +721,125 @@ main {
   font-size: 14px;
 }
 
+.value-proposition {
+  padding: 40px clamp(20px, 8vw, 96px) 64px;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  scroll-margin-top: 16px;
+}
+
+.value-collection-section,
+.value-guide-section {
+  margin-top: 28px;
+}
+
+.value-collection-section h3,
+.value-guide-section h3 {
+  margin: 0 0 16px;
+  color: var(--text-h);
+  font-size: 20px;
+}
+
+.value-collection-slide {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 24px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--social-bg);
+}
+
+.value-collection-label {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.value-collection-copy h4 {
+  margin: 8px 0;
+  color: var(--text-h);
+  font-size: 24px;
+}
+
+.value-collection-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.value-collection-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.value-collection-controls button {
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-h);
+  background: var(--bg);
+  font: inherit;
+  cursor: pointer;
+}
+
+.value-collection-controls button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.value-collection-controls span {
+  color: var(--text-h);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.value-guide-intro {
+  max-width: 680px;
+}
+
+.value-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.value-guide-grid article {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--social-bg);
+}
+
+.value-guide-grid h4 {
+  margin: 0 0 12px;
+  color: var(--text-h);
+  font-size: 18px;
+}
+
+.value-guide-grid ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.value-guide-grid li::marker {
+  color: var(--accent);
+}
+
+.value-guide-grid strong {
+  color: var(--text-h);
+}
+
 @media (max-width: 760px) {
   .site-header {
     align-items: flex-start;
@@ -766,6 +885,24 @@ main {
 
   .technology-studies {
     padding: 32px 24px 48px;
+  }
+
+  .value-proposition {
+    padding: 32px 24px 48px;
+  }
+
+  .value-collection-slide,
+  .value-guide-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .value-collection-slide {
+    padding: 16px;
+  }
+
+  .value-collection-copy h4 {
+    font-size: 20px;
   }
 
   .catalog-section {

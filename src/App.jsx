@@ -2,6 +2,7 @@ import './App.css'
 import TecnologiasEstudios from './components/TecnologiasEstudios'
 import ChatContacto from './components/ChatContacto'
 import Catalogo from './components/Catalogo'
+import PropuestaValor from './components/PropuestaValor'
 
 function App() {
   return (
@@ -25,7 +26,7 @@ function App() {
               <a href="#chat-contacto">Chat y contacto</a>
             </li>
             <li>
-              <span>Propuesta de valor</span>
+              <a href="#propuesta-valor">Propuesta de valor</a>
             </li>
           </ul>
         </nav>
@@ -93,6 +94,7 @@ function App() {
 
         <TecnologiasEstudios />
         <ChatContacto />
+        <PropuestaValor />
       </main>
 
       <footer className="site-footer">
