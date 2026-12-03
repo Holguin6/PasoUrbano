@@ -53,12 +53,45 @@ function App() {
 
         <section className="about" aria-labelledby="about-title">
           <h2 id="about-title">Sobre Paso Urbano</h2>
-          <p>
-            Encuentra en nuestro catálogo opciones de calzado para acompañarte
-            cómodamente en tu día a día.
-          </p>
+          <div className="biography-grid">
+            <article>
+              <h3>Origen de la marca</h3>
+              <p>
+                En esta historia ficticia, Paso Urbano comienza como una idea
+                para reunir calzado casual y deportivo en un solo lugar.
+              </p>
+            </article>
+            <article>
+              <h3>Motivación de la fundadora</h3>
+              <p>
+                En este ejemplo ficticio, la fundadora imaginó una guía
+                sencilla para descubrir opciones cómodas para cada día.
+              </p>
+            </article>
+            <article>
+              <h3>Propósito del catálogo</h3>
+              <p>
+                El catálogo busca presentar estilos variados y facilitar la
+                exploración de calzado que acompañe cada paso.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section className="social" aria-labelledby="social-title">
+          <h2 id="social-title">Encuéntranos en redes</h2>
+          {/* Agregar aquí los enlaces confirmados de Instagram y Facebook. */}
+          <ul className="social-list">
+            <li>Instagram</li>
+            <li>Facebook</li>
+          </ul>
         </section>
       </main>
+
+      <footer className="site-footer">
+        <strong>Paso Urbano</strong>
+        <p>Calzado casual y deportivo para acompañar tu día.</p>
+      </footer>
     </>
   )
 }
