@@ -70,8 +70,8 @@ function App() {
               <article>
                 <h3>Motivación de la fundadora</h3>
                 <p>
-                  Valeria Ríos, tras trabajar en ventas y catálogos digitales,
-                  decidió crear una marca que ayudara a elegir calzado según su
+                  Isabella y Natalia, tras trabajar en ventas y catálogos digitales,
+                  decidieron crear una marca que ayudara a elegir calzado según su
                   uso diario.
                 </p>
               </article>
@@ -87,7 +87,7 @@ function App() {
 
           <section className="social" aria-labelledby="social-title">
             <h2 id="social-title">Encuéntranos en redes</h2>
-            {/* Agregar aquí los enlaces confirmados de Instagram y Facebook. */}
+            {}
             <ul className="social-list">
               <li>Instagram</li>
               <li>Facebook</li>
